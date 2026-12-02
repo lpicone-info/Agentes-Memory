@@ -1,0 +1,8 @@
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L646] User: Buenos dias.
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L647] Assistant: Voy a cargar las reglas de trabajo y tus preferencias de esta sesión.
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L680] Assistant: Hola Nicolas, ya cargue tus preferencias y estoy disponible para trabajar. ¿En qué avanzamos?
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L681] User: Estoy buscando un Manual del Boton de Afiliacion Voluntaria desarrollado para el Redmine https://redmine.infomedical.com.ar/issues/26440
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L682] Assistant: Nicolas, voy a consultar los adjuntos y las referencias del Redmine 26440 para localizar el manual.
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L703] Assistant: Nicolas, consulté el [Redmine 26440](https://redmine.infomedical.com.ar/issues/26440) con tu usuario `nbugueyro`: **no tiene manuales adjuntos ni un enlace explícito al manual**. Sí referencia documentación de pruebas en `Incidentes/R26440/TEST`. ¿Busco en **Manuales-P
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L704] User: Gracias ya lo identifiqué
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L705] Assistant: Perfecto, Nicolas.
