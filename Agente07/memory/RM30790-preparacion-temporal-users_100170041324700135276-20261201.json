@@ -1,0 +1,47 @@
+{
+  "issue": 30790,
+  "case": 2,
+  "sender_id": "users/100170041324700135276",
+  "database": "Medimas_Prox_Ver",
+  "status": "committed",
+  "created_local": "2026-12-01 17:16:50.892410",
+  "contract": "26224389",
+  "integrante": "00",
+  "history": 1096,
+  "prior_rows": {
+    "ICDS_SITU_TERAPEUTICA": [],
+    "ICD_PRESTAC": []
+  },
+  "changes": [
+    {
+      "table": "dbo.ICDS_SITU_TERAPEUTICA",
+      "action": "INSERT",
+      "row": {
+        "icd": "D05",
+        "situ": "A",
+        "alta_fecha": "2026-12-01 17:17:00",
+        "baja_fecha": null
+      }
+    },
+    {
+      "table": "dbo.ICD_PRESTAC",
+      "action": "INSERT",
+      "row": {
+        "codigo": 3,
+        "prepaga": 1,
+        "icd": "D05",
+        "situ": "A",
+        "nomen": 1,
+        "prestac": "060112",
+        "vigen_desde": "2026-12-01 00:00:00",
+        "vigen_hasta": "2026-12-02 00:00:00",
+        "alta_fecha": "2026-12-01 17:17:00",
+        "baja_fecha": null
+      }
+    }
+  ],
+  "validation": {
+    "prs_dame_icd_prestac_droga": 3,
+    "expected": 3
+  }
+}
