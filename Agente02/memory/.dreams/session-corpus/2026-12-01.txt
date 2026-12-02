@@ -1,0 +1,7 @@
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3847] User: buenas
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3848] Assistant: Buenas, César. ¿En qué avanzamos?
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3849] User: en que se usa y para que el campo orden de la tabla tr_tran_tipos
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3850] Assistant: César, voy a revisar en `V25.08.001_CLON`, donde venimos trabajando, qué consultas usan `TR_TRAN_TIPOS.orden` y qué efecto tiene.
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3857] Assistant: César, en **CLON**, `TR_TRAN_TIPOS.orden` se utiliza para **ordenar la lista de tipos de transacciones habilitadas**, no para determinar su prioridad de procesamiento. ### Uso confirmado El procedimiento **`ars_busca_tipos_transacciones_habilitadas`** ejecuta: ```sql S
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3857] Assistant: habilitados devuelta por el servicio | | `WEBPOS_MENU.orden` | Opciones del menú del Portal | Por lo tanto, **cambiar solamente `TR_TRAN_TIPOS.orden` no cambia la posición de 05P en el menú del Portal**. El campo está definido como `SMALLINT`: admite valores enteros, n
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3858] User: Solo se usa en TransaccionTipoDao
