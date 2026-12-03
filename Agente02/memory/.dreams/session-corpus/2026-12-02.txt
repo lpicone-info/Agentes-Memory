@@ -1,0 +1,7 @@
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3863] User: buenas
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3864] Assistant: Buenas, César. ¿En qué avanzamos?
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3865] User: como se setea efe_circu en auto_remotas en webpos
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3866] Assistant: César, voy a seguir en CLON cómo Webpos obtiene `efe_circu` y lo guarda en `AUTO_REMOTAS`.
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3873] Assistant: César, en **CLON**, Webpos no asigna directamente `AUTO_REMOTAS.efe_circu`: lo calcula el procedimiento **`pri_auto_remotas`**. ### Recorrido ```text pri_transac_webpos_total → pri_auto_remotas_webpos → pri_auto_remotas → INSERT en AUTO_REMOTAS ``` ### Cómo obtiene el 
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3873] Assistant: @efe_lugar AND PLC.baja_fecha IS NULL AND PCC.baja_fecha IS NULL ``` Es decir, toma **la menor categoría vigente de las relaciones del prestador efector para el lugar de atención**, considerando la última vigencia no futura de cada relación. Finalmente, en el `INSERT` 
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L3873] Assistant: persistido en este circuito proviene de **`PRESTAD_CIRCU_CATE.cate`**. Revisión estática; no modifiqué archivos ni consulté bases.
