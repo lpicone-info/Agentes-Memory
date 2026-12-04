@@ -1,0 +1,22 @@
+{
+  "issue": 30790,
+  "case": 10,
+  "sender_id": "users/100170041324700135276",
+  "confirmation": "2026-12-02 12:25:33",
+  "database": "Premedic_Prox_Ver",
+  "status": "committed",
+  "recorded_at": "2026-12-02 12:26:05.109825",
+  "before": {
+    "reg": 125,
+    "valor": "N",
+    "alta_fecha": "2011-12-30 10:04:20.603000",
+    "baja_fecha": null
+  },
+  "after": {
+    "reg": 125,
+    "valor": "S",
+    "alta_fecha": "2011-12-30 10:04:20.603000",
+    "baja_fecha": null
+  },
+  "rows_changed": 1
+}

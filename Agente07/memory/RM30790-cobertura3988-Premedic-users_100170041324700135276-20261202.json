@@ -1,0 +1,38 @@
+{
+  "issue": 30790,
+  "case": 4,
+  "sender_id": "users/100170041324700135276",
+  "confirmation": "2026-12-02 10:34:54",
+  "database": "Premedic_Prox_Ver",
+  "status": "committed",
+  "created_local": "2026-12-02 10:35:57.492117",
+  "before": {
+    "cober": 3988,
+    "prepaga": 1,
+    "plan_codi": "400       ",
+    "nomen": 1,
+    "prestac": "060112    ",
+    "auto": "S",
+    "prescri": "L",
+    "bene_cate": null,
+    "ambu_inter": "N",
+    "auto_inter": "N",
+    "alta_fecha": "2012-06-08 00:00:00",
+    "baja_fecha": "2016-11-29 14:50:00"
+  },
+  "after": {
+    "cober": 3988,
+    "prepaga": 1,
+    "plan_codi": "400       ",
+    "nomen": 1,
+    "prestac": "060112    ",
+    "auto": "S",
+    "prescri": "L",
+    "bene_cate": null,
+    "ambu_inter": "N",
+    "auto_inter": "N",
+    "alta_fecha": "2012-06-08 00:00:00",
+    "baja_fecha": null
+  },
+  "rows_changed": 1
+}
