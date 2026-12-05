@@ -1,0 +1,3 @@
+[main/sessions/main/d87d96ba-6196-4f3a-aed4-b0516c70fbbd#L247] User: listame las bases
+[main/sessions/main/d87d96ba-6196-4f3a-aed4-b0516c70fbbd#L248] Assistant: Voy a consultar las bases registradas.
+[main/sessions/main/d87d96ba-6196-4f3a-aed4-b0516c70fbbd#L251] Assistant: Lu, tengo **4 bases registradas**, todas SQL Server: - `InstallQA_89` - `InstallQA` - `PruebasCoreINFOMEDICAL` - `PruebasCorePrestadores`
