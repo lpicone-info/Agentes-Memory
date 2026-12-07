@@ -1,0 +1,12 @@
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3539] User: me podrias dar un nit de acceso a GIS que utilice el prestador 8404
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3540] Assistant: Alejandro, ¿en qué perfil de base de datos debo consultar el NIT de acceso a GIS asociado al prestador **8404**?
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3541] User: installqa
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3542] Assistant: Alejandro, consultaré en **InstallQA** el NIT asociado al acceso GIS del prestador **8404**.
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3555] Assistant: El prestador **8404** figura vigente como **PRUEBA RETIRO**. Estoy verificando el NIT de acceso en la relación de lugares de atención, ya que puede diferir del NIT del maestro del prestador.
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3560] Assistant: Alejandro, en **InstallQA**, el prestador **8404 — PRUEBA RETIRO** tiene asociado el NIT **1234**, también registrado en sus lugares de atención GIS/IVR. No validé el inicio de sesión en GIS.
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3561] User: necesito me des el dato para poder acceder con un NIT relacionado con el prestador 8404
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3562] User: para la pagina http://10.194.0.15/coomeva/gis/modelo2/portal_simulador.php
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3563] Assistant: Alejandro, verificaré si el NIT **1234** está vinculado a un usuario de acceso GIS, además de figurar en el maestro del prestador.
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3568] Assistant: Alejandro, en esa página, completá la sección **Prestador** así: - **Tipo de identificación:** NI — Nro. Identificación Tributaria. - **Nro. de identificación:** **1234**. Ese NIT corresponde al prestador **8404 — PRUEBA RETIRO** en **InstallQA**. Los campos de **Metau
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3569] User: cancel
+[main/sessions/main/624bf842-c877-4e81-b5cf-7183b0d6a0da#L3570] Assistant: Cancelado, Alejandro. No realizaré más acciones sobre esta consulta.
