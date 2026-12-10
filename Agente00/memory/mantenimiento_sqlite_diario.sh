@@ -3,14 +3,10 @@ set -euo pipefail
 
 export PATH="$HOME/.npm-global/bin:/usr/local/bin:/usr/bin:/bin"
 
-OPENCLAW="$(command -v openclaw)"
 PYTHON="$(command -v python3)"
 DB="$HOME/.openclaw/agents/main/agent/openclaw-agent.sqlite"
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] Inicio mantenimiento SQLite"
-
-echo "[$(date '+%Y-%m-%d %H:%M:%S')] Ejecutando memory index"
-"$OPENCLAW" memory index --agent main
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] Ejecutando ANALYZE main"
 
