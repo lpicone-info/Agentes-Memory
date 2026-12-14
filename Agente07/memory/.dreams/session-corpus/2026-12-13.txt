@@ -1,0 +1,20 @@
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1280] Assistant: Hola Christian, ¿en qué avanzamos hoy?
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1281] User: cual es la diferencia entre una credencial provisoria y una original
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1282] Assistant: Christian, voy a revisar cómo distingue Afilmed la credencial provisoria de la original.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1287] Assistant: Christian, si con **original** te referís a la **credencial definitiva**, la diferencia en Afilmed es: | | Provisoria | Definitiva | |---|---|---| | **Finalidad** | Identificar al afiliado mientras espera la definitiva. | Credencial de uso habitual. | | **Vigencia** | 
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1287] Assistant: Actualizado de Credenciales*.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1288] User: como es la relacion entre cuenta, sub cuenta y contratos. para que se usa cada uno, que define.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1289] Assistant: Christian, voy a revisar cómo se relacionan cuenta, subcuenta y contrato en Afilmed, y qué función cumple cada uno.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1298] Assistant: Christian, en Afilmed la relación es **Cuenta → Subcuenta → condiciones contractuales**, y a esa estructura se vinculan los **contratos de los afiliados**. | Elemento | Qué representa | Qué define | |---|---|---| | **Cuenta** | La organización: empresa, obra social o g
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1298] Assistant: grupo familiar. | Sus integrantes y condiciones de afiliación; si es de clase **Empresa**, se vincula a una cuenta y subcuenta. | ### ¿A quién se factura? Lo establece el **contrato de la subcuenta**: - **Afiliado:** factura individual. - **Empresa:** factura agrupada.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1298] Assistant: al grupo familiar. **Fuente:** manual *Cuentas y Subcuentas*.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1299] User: como se une con los planes?
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1300] Assistant: Christian, **el vínculo con los planes se configura en la subcuenta**: 1. En **Cuentas → Planes de subcuentas**, seleccionás **cuenta, subcuenta y entidad**, y asignás los planes permitidos con su vigencia. 2. En **Tarifas de planes de una subcuenta**, definís qué tari
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1300] Assistant: quién y cómo se factura.** **Fuente:** manual *Cuentas y Subcuentas*.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1301] User: en tarifas, que pasas si hya dos tarifas con que superponen la vigencia
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1302] Assistant: Christian, voy a revisar cómo maneja Afilmed las vigencias superpuestas de tarifas y si distingue entre tarifas distintas y valores de una misma tarifa.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1307] Assistant: Christian, **si son dos tarifas distintas del mismo plan, pueden estar vigentes al mismo tiempo**. El manual lo contempla expresamente. **No se suman ni el sistema elige una por ser más nueva:** se utiliza la **tarifa asignada al contrato del afiliado**, con los valore
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1308] User: para que son los planes adicionales?
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1309] Assistant: Christian, voy a revisar para qué se usan los planes adicionales y cómo se relacionan con el plan principal del afiliado.
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1314] Assistant: Christian, los **planes adicionales sirven para complementar o modular la cobertura del plan principal**, sin cambiarlo por otro. Permiten: - Asociar coberturas como **farmacia, odontología o alta complejidad**, según la configuración. - Aplicarlas a **todo el grupo fa
+[main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1314] Assistant: Solicitudes* y *Configuración - Planes*.
