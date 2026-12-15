@@ -18,3 +18,7 @@
 [main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1309] Assistant: Christian, voy a revisar para qué se usan los planes adicionales y cómo se relacionan con el plan principal del afiliado.
 [main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1314] Assistant: Christian, los **planes adicionales sirven para complementar o modular la cobertura del plan principal**, sin cambiarlo por otro. Permiten: - Asociar coberturas como **farmacia, odontología o alta complejidad**, según la configuración. - Aplicarlas a **todo el grupo fa
 [main/sessions/main/d9e31315-371b-4b92-b625-39ff32623883#L1314] Assistant: Solicitudes* y *Configuración - Planes*.
+[main/sessions/main/bc336b1f-ccb6-4363-a625-f450e70fe772#L21177] Assistant: Hola, Pato. ¿En qué avanzamos?
+[main/sessions/main/bc336b1f-ccb6-4363-a625-f450e70fe772#L21178] User: decime cual RM referidos a topes me asignaron a partir de noviembre de este año
+[main/sessions/main/bc336b1f-ccb6-4363-a625-f450e70fe772#L21179] Assistant: Pato, voy a buscar los RM sobre topes y revisar sus fechas de asignación desde el 1 de noviembre de 2026.
+[main/sessions/main/bc336b1f-ccb6-4363-a625-f450e70fe772#L21194] Assistant: Pato, verifiqué el historial de Redmine: **desde el 1 de noviembre de 2026 te asignaron estos dos RM sobre topes**: | RM | Tema | Fecha de asignación | |---|---|---| | [29685](https://redmine.infomedical.com.ar/issues/29685) | Topes Diarios Prestador | **25/11/2026**;

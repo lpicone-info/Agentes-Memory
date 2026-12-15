@@ -9,8 +9,8 @@ ORIGEN="$HOME/.openclaw/workspace/memory"
 CLAVE_AGENTE08="$HOME/.openclaw/workspace/ssh-keys/Agente08/id_rsa_desarrollo-ia-08"
 CLAVE_AGENTE03="$HOME/.openclaw/workspace/ssh-keys/Agente03/id_rsa_desarrollo-ia-03"
 
-HOST_AGENTE08="desarrollo-ia-08@10.194.0.39"
-HOST_AGENTE03="luispicone@10.194.0.32"
+HOST_AGENTE08="desarrollo-ia-08@10.102.8.10"
+HOST_AGENTE03="luispicone@10.102.8.4"
 
 DESTINO_AGENTE08="/home/desarrollo-ia-08/.openclaw/workspace/memory/compartida/Agente07"
 DESTINO_AGENTE03="/home/luispicone/.openclaw/workspace/memory/compartida/Agente07"
