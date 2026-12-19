@@ -34,21 +34,21 @@ CLASIFICACION_AGENTES = [
         "agente": "Mafalda",
         "categoria": "Proyecto Est\u00e1ndar",
         "equipo": "Atenci\u00f3n al cliente",
-        "usuarios_habilitados": 5,
+        "usuarios_habilitados": 6,
     },
     {
         "id_agente": "Agente07",
         "agente": "Bender",
         "categoria": "Proyecto Est\u00e1ndar",
         "equipo": "An\u00e1lisis y dise\u00f1o",
-        "usuarios_habilitados": 7,
+        "usuarios_habilitados": 8,
     },
     {
         "id_agente": "Agente03",
         "agente": "Stan",
         "categoria": "Proyecto Est\u00e1ndar",
         "equipo": "Desarrollo",
-        "usuarios_habilitados": 6,
+        "usuarios_habilitados": 7,
     },
     {
         "id_agente": "Agente04",
@@ -62,14 +62,14 @@ CLASIFICACION_AGENTES = [
         "agente": "Lisa",
         "categoria": "Proyecto Especial",
         "equipo": "Coomeva Presmed",
-        "usuarios_habilitados": 6,
+        "usuarios_habilitados": 8,
     },
     {
         "id_agente": "Agente01",
         "agente": "Maxxuel",
         "categoria": "Proyecto Especial",
         "equipo": "Coomeva Afilmed",
-        "usuarios_habilitados": 4,
+        "usuarios_habilitados": 7,
     },
     {
         "id_agente": "Agente06",
@@ -83,7 +83,7 @@ CLASIFICACION_AGENTES = [
         "agente": "Camaron",
         "categoria": "Proyecto Est\u00e1ndar",
         "equipo": "Desarrollo web",
-        "usuarios_habilitados": 2,
+        "usuarios_habilitados": 3,
     },
 ]
 
