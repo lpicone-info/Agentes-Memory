@@ -1,0 +1,2 @@
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L911] User: buenas. En la base de datos de Redmine, cual es el id cliente de SADAIC?
+[main/sessions/main/5d6f3ced-fe21-4c64-83e5-02925d11e48e#L912] Assistant: Nicolas, ¿qué **profile de base de datos de Redmine** debo consultar para obtener el ID de cliente de SADAIC?
