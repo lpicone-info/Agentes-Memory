@@ -1,0 +1,1 @@
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L4562] Assistant: César, el error indica que **no existe `package.json` en la carpeta actual**: ```text C:\Repositorio\Standar\V25.08.003\afilmed_web ``` `npm run dev` debe ejecutarse desde la carpeta que contiene ese archivo. Para localizarlo, ejecutá en PowerShell: ```powershell Get-C
