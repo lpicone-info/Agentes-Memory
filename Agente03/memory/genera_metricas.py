@@ -8,7 +8,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -365,7 +365,8 @@ def buscar_sesiones_usuario(
         )
 
         if origen_user_id != user_id:
-            continue
+            if origen_user_id is not None or user_id not in participantes:
+                continue
 
         session_id = (
             info.get("sessionId")
@@ -580,6 +581,102 @@ def obtener_linea_sesiones(
     ]
 
 
+def fts_sincronizado(conn, session_id):
+    row = conn.execute("""
+        SELECT needs_rebuild, indexed_seq,
+               (SELECT COALESCE(MAX(seq), 0)
+                FROM transcript_events WHERE session_id = ?)
+        FROM session_transcript_index_state
+        WHERE session_id = ?
+    """, (session_id, session_id)).fetchone()
+
+    return bool(row and row[0] == 0 and row[1] == row[2])
+
+
+def obtener_filas_originales(conn, session_id, fecha):
+    inicio = datetime.combine(fecha, datetime.min.time(), tzinfo=TZ)
+    fin = inicio + timedelta(days=1)
+
+    desde = int(inicio.timestamp() * 1000)
+    hasta = int(fin.timestamp() * 1000)
+
+    existe = conn.execute("""
+        SELECT 1 FROM transcript_events
+        WHERE session_id = ?
+          AND created_at >= ? AND created_at < ?
+        LIMIT 1
+    """, (session_id, desde, hasta)).fetchone()
+
+    if not existe:
+        return None
+
+    codigo = """
+const { DatabaseSync } = require('node:sqlite');
+const { zstdDecompressSync } = require('node:zlib');
+
+const [ruta, sid, desde, hasta] = process.argv.slice(1);
+const db = new DatabaseSync(ruta, { readOnly: true });
+
+const rows = db.prepare(`
+    SELECT seq, event_json, event_zstd, created_at
+    FROM transcript_events
+    WHERE session_id = ?
+      AND created_at >= ? AND created_at < ?
+    ORDER BY seq
+`).all(sid, Number(desde), Number(hasta));
+
+const resultado = [];
+
+for (const row of rows) {
+    const raw = row.event_json ??
+        zstdDecompressSync(Buffer.from(row.event_zstd)).toString('utf8');
+
+    const evento = JSON.parse(raw);
+    const m = evento.message;
+
+    if (!m || !['user', 'assistant'].includes(m.role)) continue;
+
+    const texto = typeof m.content === 'string'
+        ? m.content.trim()
+        : (Array.isArray(m.content) ? m.content : [])
+            .filter(c => c && c.type === 'text' && typeof c.text === 'string')
+            .map(c => c.text.trim())
+            .filter(Boolean)
+            .join('\\n');
+
+    if (!texto) continue;
+
+    const instante = typeof evento.timestamp === 'number'
+        ? evento.timestamp
+        : typeof evento.timestamp === 'string'
+            ? Date.parse(evento.timestamp)
+            : NaN;
+
+    const timestamp = Number.isFinite(instante)
+        ? instante
+        : row.created_at;
+
+    resultado.push([
+        row.seq,
+        evento.id || `raw:${sid}:${row.seq}`,
+        m.role,
+        texto,
+        timestamp
+    ]);
+}
+
+db.close();
+console.log(JSON.stringify(resultado));
+"""
+
+    return ejecutar_json([
+        shutil.which("node") or "/usr/bin/node",
+        "--no-warnings", "-e", codigo,
+        str(resolver_db_agente()),
+        session_id, str(desde), str(hasta)
+    ], timeout=120)
+
+
 def obtener_mensajes_fecha(
     openclaw,
     session_key,
@@ -623,6 +720,24 @@ def obtener_mensajes_fecha(
                 """,
                 (session_id,),
             ).fetchall()
+
+            hay_usuario = any(
+                r[2] == "user"
+                and isinstance(r[3], str)
+                and r[3].strip()
+                and (dt := timestamp_local(r[4])) is not None
+                and dt.date() == fecha_objetivo
+                for r in rows
+            )
+
+            if not fts_sincronizado(conn, session_id) or not hay_usuario:
+                originales = obtener_filas_originales(
+                    conn, session_id, fecha_objetivo
+                )
+
+                if originales is not None:
+                    rows = originales
+                    print(f"INFO | Lectura de eventos originales | {session_id}")
 
             tiene_actividad = False
 
@@ -687,6 +802,7 @@ def obtener_mensajes_fecha(
         mensajes,
         sesiones_con_actividad,
     )
+
 
 def deduplicar_mensajes(mensajes):
     resultado = []
