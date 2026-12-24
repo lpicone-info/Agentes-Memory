@@ -6,7 +6,8 @@ import os
 import shutil
 import subprocess
 import sys
-from datetime import datetime
+import sqlite3
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -361,6 +362,36 @@ def parsear_fecha(valor):
     )
 
 
+def obtener_actividad_original(fecha):
+    base = Path(os.environ.get("OPENCLAW_STATE_DIR") or Path.home() / ".openclaw")
+    db = base.expanduser() / "agents" / AGENT_ID / "agent/openclaw-agent.sqlite"
+
+    inicio = datetime.fromisoformat(fecha).replace(tzinfo=TZ)
+    fin = inicio + timedelta(days=1)
+
+    conn = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
+
+    try:
+        return dict(conn.execute("""
+            SELECT w.session_key, COUNT(*)
+            FROM transcript_events t
+            JOIN session_windows w ON w.session_id = t.session_id
+            WHERE w.session_key LIKE '%:googlechat:direct:%'
+              AND t.created_at >= ?
+              AND t.created_at < ?
+              AND COALESCE(
+                  json_extract(t.event_json, '$.message.role'),
+                  json_extract(t.navigation_json, '$.navigation.message.role')
+              ) = 'user'
+            GROUP BY w.session_key
+        """, (
+            int(inicio.timestamp() * 1000),
+            int(fin.timestamp() * 1000),
+        )))
+    finally:
+        conn.close()
+
+
 def main():
 
     parser = argparse.ArgumentParser(
@@ -432,6 +463,22 @@ def main():
     sin_actividad = 0
     errores = 0
 
+    try:
+        actividad = obtener_actividad_original(fecha)
+    except Exception as exc:
+        print(f"ERROR | No se pudo verificar actividad original: {exc}")
+        return 1
+
+    claves = {
+        clave
+        for datos in usuarios.values()
+        for clave in datos["sesiones"]
+    }
+
+    for clave in sorted(actividad.keys() - claves):
+        errores += 1
+        print(f"ERROR | Sesion con actividad sin usuario identificado | {clave}")
+
     for user_id in sorted(
         usuarios,
         key=lambda uid: (
@@ -446,6 +493,18 @@ def main():
             ]
             or user_id
         )
+
+        cantidad = sum(
+            actividad.get(k, 0)
+            for k in set(usuarios[user_id]["sesiones"])
+        )
+
+        if cantidad == 0:
+            sin_actividad += 1
+            print(f"SIN ACTIVIDAD | {nombre} | {user_id}")
+            continue
+
+        print(f"CON ACTIVIDAD | {nombre} | {cantidad} mensajes")
 
         rc, stdout, stderr = (
             ejecutar_generador(
@@ -466,7 +525,10 @@ def main():
 
         elif rc == RC_SIN_ACTIVIDAD:
 
-            sin_actividad += 1
+            errores += 1
+            print(f"ERROR | {nombre} | {user_id} | "
+                  f"Se detectaron {cantidad} mensajes originales, "
+                  f"pero no se genero la memoria | {stderr or stdout}")
 
         else:
 

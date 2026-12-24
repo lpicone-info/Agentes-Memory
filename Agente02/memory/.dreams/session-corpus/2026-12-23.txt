@@ -1,0 +1,2 @@
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L4563] User: buenas
+[main/sessions/main/a72e2397-6556-4a43-8819-584cb5f59e71#L4564] Assistant: Buenas, César. ¿En qué avanzamos hoy?

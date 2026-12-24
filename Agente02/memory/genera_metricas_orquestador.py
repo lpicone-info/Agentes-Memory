@@ -6,7 +6,8 @@ import os
 import shutil
 import subprocess
 import sys
-from datetime import datetime
+import sqlite3
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -361,6 +362,78 @@ def parsear_fecha(valor):
     )
 
 
+
+
+def obtener_actividad_original(fecha):
+    base = Path(os.environ.get("OPENCLAW_STATE_DIR") or Path.home() / ".openclaw")
+    db = base.expanduser() / "agents" / AGENT_ID / "agent/openclaw-agent.sqlite"
+
+    inicio = datetime.fromisoformat(fecha).replace(tzinfo=TZ)
+    fin = inicio + timedelta(days=1)
+
+    codigo = """
+const { DatabaseSync } = require('node:sqlite');
+const { zstdDecompressSync } = require('node:zlib');
+
+const [ruta, desde, hasta] = process.argv.slice(1);
+const db = new DatabaseSync(ruta, { readOnly: true });
+const actividad = new Map();
+
+try {
+    const rows = db.prepare(`
+        SELECT w.session_key, t.event_json, t.event_zstd
+        FROM transcript_events t
+        JOIN session_windows w ON w.session_id = t.session_id
+        WHERE w.session_key LIKE '%:googlechat:direct:%'
+          AND t.created_at >= ?
+          AND t.created_at < ?
+          AND COALESCE(
+              json_extract(t.event_json, '$.message.role'),
+              json_extract(t.navigation_json, '$.navigation.message.role')
+          ) = 'user'
+    `).all(Number(desde), Number(hasta));
+
+    for (const row of rows) {
+        const raw = row.event_json ??
+            zstdDecompressSync(Buffer.from(row.event_zstd)).toString('utf8');
+
+        const mensaje = JSON.parse(raw).message;
+
+        if (!mensaje || mensaje.role !== 'user') continue;
+
+        const contenido = mensaje.content;
+
+        const tieneTexto = typeof contenido === 'string'
+            ? contenido.trim().length > 0
+            : Array.isArray(contenido) && contenido.some(
+                c => c && c.type === 'text' &&
+                typeof c.text === 'string' &&
+                c.text.trim().length > 0
+            );
+
+        if (!tieneTexto) continue;
+
+        actividad.set(
+            row.session_key,
+            (actividad.get(row.session_key) || 0) + 1
+        );
+    }
+} finally {
+    db.close();
+}
+
+console.log(JSON.stringify(Object.fromEntries(actividad)));
+"""
+
+    return ejecutar_json([
+        shutil.which("node") or "/usr/bin/node",
+        "--no-warnings", "-e", codigo,
+        str(db),
+        str(int(inicio.timestamp() * 1000)),
+        str(int(fin.timestamp() * 1000))
+    ], timeout=120)
+
+
 def main():
 
     parser = argparse.ArgumentParser(
@@ -432,6 +505,23 @@ def main():
     sin_actividad = 0
     errores = 0
 
+    try:
+        actividad = obtener_actividad_original(fecha)
+    except Exception as exc:
+        print(f"ERROR | No se pudo verificar actividad original: {exc}")
+        return 1
+
+    claves = {
+        clave
+        for datos in usuarios.values()
+        for clave in datos["sesiones"]
+    }
+
+    for clave in sorted(actividad.keys() - claves):
+        errores += 1
+        print(f"ERROR | Sesion con actividad sin usuario identificado | {clave}")
+
+
     for user_id in sorted(
         usuarios,
         key=lambda uid: (
@@ -447,6 +537,14 @@ def main():
             or user_id
         )
 
+        cantidad = sum(
+            actividad.get(k, 0)
+            for k in set(usuarios[user_id]["sesiones"])
+        )
+
+        if cantidad:
+            print(f"CON ACTIVIDAD | {nombre} | {cantidad} mensajes originales")
+
         rc, stdout, stderr = (
             ejecutar_generador(
                 user_id,
@@ -457,6 +555,7 @@ def main():
         if rc == RC_OK:
 
             generadas += 1
+            print(f"OK | {nombre} | {user_id}")
 
             if stdout:
                 print(stdout)
@@ -464,7 +563,14 @@ def main():
 
         elif rc == RC_SIN_ACTIVIDAD:
 
-            sin_actividad += 1
+            if cantidad:
+                errores += 1
+                print(f"ERROR | {nombre} | {user_id} | "
+                      f"Se detectaron {cantidad} mensajes originales, "
+                      f"pero no se generaron metricas | {stderr or stdout}")
+            else:
+                sin_actividad += 1
+                print(f"SIN ACTIVIDAD | {nombre} | {user_id}")
 
         else:
 
