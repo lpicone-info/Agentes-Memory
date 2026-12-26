@@ -1,0 +1,13 @@
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9286] User: ⚠️ Automation "Valida Modelos" was auto-disabled after 10 consecutive run failures. Cause: unknown Fix the underlying cause, then run `openclaw automations enable 1073cb82-318a-4ac4-9d2a-1759cb69ee47` to re-enable it.
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9288] User: Continúa desde donde te detuviste. Comprueba qué acciones ya se completaron antes de volver a intentar cualquier cosa.
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3551] Assistant: Hola, Luis. Te leo.
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3552] Assistant: Model switched from openai/gpt-6.2-sol to openai/gpt-6-sol (rate_limit).
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3553] User: Seguís ahí?
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3554] Assistant: Sí, Luis, sigo acá.
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3555] Assistant: Selected model openai/gpt-6.2-sol restored (was openai/gpt-6-sol).
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3556] User: La skill que verifica modelos hoy no se ejecuta?
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3563] Assistant: Luis, la ejecución automática de «Valida Modelos» está desactivada. No pude consultar el historial para confirmar si llegó a ejecutarse hoy. No hice ningún cambio.
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3564] User: Podes verificar por que está desactivada?
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3565] Assistant: Luis, desde Google Chat solo pude confirmar que «Valida Modelos» está desactivada, no por qué. Para verificar la causa hace falta una revisión administrativa desde la interfaz web de OpenClaw. No hice ningún cambio.
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3566] User: ahora estoy de la UI asi que respondeme
+[main/sessions/main/9251ac2c-1390-4b16-9a2d-39a79aa06bf1#L3595] Assistant: OpenClaw desactivó automáticamente «Valida Modelos» hoy, 25 de diciembre, a las 10:00 (hora argentina), tras **10 fallos consecutivos**. El último intento falló porque OpenClaw no tenía disponibles los perfiles de autenticación para `openai/gpt-6-sol`. No pude consulta
