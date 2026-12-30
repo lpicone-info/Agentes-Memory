@@ -4,7 +4,7 @@
 - Google Chat: users/108925026881386252770.
 - Fecha: 28/12/2026, America/Argentina/Buenos_Aires.
 - Pedido explícito 14:54: conservar el historial para retomar según la respuesta del cliente.
-- Estado: abierto, crítico según el reporte; pendiente respuesta y validación del caso exacto del cliente. NO declarar resuelto.
+- Estado al 29/12/2026: caso exacto localizado en la nueva copia; falta apertura desde el puesto y validación de descarga. NO declarar resuelto. Se conserva debajo el análisis histórico del 28/12.
 - Clasificación: error de apertura de adjuntos; causa del caso nuevo todavía no confirmada.
 
 ## Tickets y entrega
@@ -85,3 +85,17 @@ Si continúa el inconveniente, avísennos para seguir revisándolo con prioridad
 5. No pedir restauración del cliente ni autorizar cambios de configuración, datos o bibliotecas adicionales por inferencia.
 
 Este registro es seguimiento conversacional solicitado por Ro, no un recordatorio automático ni una resolución del caso.
+
+## Actualización 29/12/2026, consulta solicitada por Ro a las 14:13
+
+- Perfil consultado: Premedic_Prod. DB_NAME() confirma Premedic_Prod; zz_sistema.version = 25.08.001. Última restauración registrada en msdb: 29/12/2026 09:33:31.207.
+- Ahora SÍ existe historia 21003: entidad1, contrato21692295, integrante01, situación END; vigente. Fecha/alta23/12/2026. Auditoría de alta23/12/2026 17:09:48, usuario dsantoro. No confundir con la prueba antigua20962.
+- Adjunto1 vigente: MARTINELLI, KARINA LETICIA.pdf, tipo5, usuario dsantoro, alta23/12/2026 17:10:40.497. `id_archivo` = `1798056640106241844931460956878406035453420005798701.pdf`. `datos` es NULL. El mismo identificador aparece una sola vez en SITU_HISTORIAS_ATTACH.
+- Historia20962/adjunto1 sigue siendo binaria: id_archivoNULL, datos3159247bytes con firma PDF. Por tanto, la apertura satisfactoria del28/12 no valida el circuito externo de21003.
+- Carpeta compartida de prueba sigue con ccomun.pbd SHA256 `8dee07e7440a84e6751e923646a2eefc982eb180ce3c21fea32231003f36cb4a`, idéntica a Solución_2. No se reemplazó ningún archivo. Esto no prueba qué biblioteca tiene cargada cada puesto del cliente.
+- Se releyó TK6711 completo: dos adjuntos10749/10750 y tres imágenes embebidas en comentario45255, todos descargados e inspeccionados temporalmente. Solo hay esa respuesta pública previa; persiste campo25.03.006 frente a captura25.08.001. No respuesta posterior del cliente en la consulta.
+- La configuración de Presmed/General usa URL API Adjuntos y URL WEBROWSER Adjuntos vacía; por tanto, la apertura21003 usa descarga API. El fuente construye ruta por SQLCA.Database/situHistorias/Histo/21003/id_archivo.
+- Se intentó únicamente la operación de lectura `/download` documentada por el código, con el fullPath exacto derivado de la base. Tanto la URL literal construida por la aplicación como la variante sin doble barra dieron ConnectTimeout desde el entorno del agente. No se obtuvo HTTP, bytes ni PDF. Esto NO prueba caída desde el puesto del cliente, URL incorrecta ni PDF corrupto. No hubo cargas, bajas ni cambios de parámetros.
+- Observación técnica: el método of_baja_adjunto utilizado por la ventana no comprueba retorno/estadoHTTP antes de guardar y abrir el cuerpo. Es compatible con el mensaje de Adobe si se recibe contenido de error, pero sigue siendo hipótesis, no causa confirmada. No presentar R30658 como solución/dependencia demostrada.
+- Siguiente prueba GUI de Ro: abrir desde la instalación de prueba con Solución_2, consultar afiliado21692295/01, historia21003, clip de adjuntos, doble clic al adjunto1 Historias Varios; no guardar autorizaciones nuevas, modificar, dar de baja ni readjuntar. Enviar captura del resultado. Si falla, analizar el archivo realmente descargado y conectividad desde ese puesto antes de tocar PDF/PBD/configuración.
+- Rama25.08: trunk, raíz85584 y fuentes wr_st_attach_abm/nvo_sube_adjunto en revisión de trabajo85615; sin update.
