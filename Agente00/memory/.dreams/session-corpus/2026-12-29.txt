@@ -18,3 +18,12 @@
 [main/sessions/main/db9f5793-cb3d-4136-8820-22b9be62a757#L88] Assistant: Verifiqué **8 de 8 agentes y 36 perfiles**. No encontré problemas de autorización pendientes ni alertas de cuota. No fue necesario actualizar ninguna cuenta. Gmail confirmó el envío del informe HTML a `lpicone@infomedical.com.ar` y `lestevarena@infomedical.com.ar`. ID:
 [main/sessions/main/e393af36-57f3-4352-be65-3f6f461103ec#L3266] User: vo estas bien?
 [main/sessions/main/e393af36-57f3-4352-be65-3f6f461103ec#L3267] Assistant: Sí, Lu, todo bien 😊 ¿Vos cómo estás?
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9806] Assistant: Sí, acá estoy. ¿En qué seguimos?
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9807] User: listame las skills disponibles
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9824] Assistant: Consulté OpenClaw: **Agente00 tiene 25 skills habilitadas e invocables**. | Categoría | Skills | |---|---| | **Informes y evaluaciones** | `evaluacion-usuario`, `reporte-diario`, `reporte-metricas-usuarios`, `reporte-pendientes-cliente`, `reporte-redmines-pendientes`, 
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9824] Assistant: `/nombre-de-la-skill`, por ejemplo `/reporte-diario`. Algunas requieren permisos adicionales según el canal o la operación.
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9825] User: dame un resumen de evaluacion usuario que sirva para explicar que hace
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9826] Assistant: **`evaluacion-usuario` revisa las horas que una persona registró en Redmine durante un período y las contrasta con la evidencia de trabajo disponible.** Para ello, consulta los tickets, la documentación, los cambios en repositorios y los registros de actividad de los a
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9826] Assistant: trabajo no se haya realizado.**
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9827] User: decime que tiene el archivo /mnt/Agentes/lpicone/a.docx
+[main/sessions/main/0cefddf5-e747-45c9-89b5-481ab27b4c77#L9840] Assistant: El archivo [a.docx](/mnt/Agentes/lpicone/a.docx) contiene el informe **«Prueba funcional de Afilmed»**, del **21 de diciembre de 2026**. El resultado fue **aprobado**. La prueba confirmó que el contrato activo **10000 de COOMEVA** se podía consultar desde **Consulta Ge
